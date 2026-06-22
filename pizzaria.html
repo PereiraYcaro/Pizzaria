@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizzaria Sabor da Rua</title>
+  <style>
+    :root{
+      --primary:#970000;
+      --accent:#eb9f24;
+      --bg:#fff6f3;
+      --text:#8f1f1f;
+      --card:#63b952e0;
+      --muted:#460404;
+      --max-width:1100px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        line-height:1.4
+    }
+
+    .container{
+        max-width:var(--max-width);
+        margin:0 auto;
+        padding:0px
+    }
+
+    header{
+        background:linear-gradient(90deg,var(--primary),#e74c3c);
+        color:white;
+        padding:14px 0
+    }
+
+    .brand{
+        display:flex;
+        align-items:center;
+        gap:12px
+    }
+
+    .logo{
+        width:56px;
+        height:56px;
+        border-radius:8px;
+        background:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:var(--primary);
+        font-weight:700
+    }
+
+    nav{
+        margin-left:auto
+    }
+
+    .nav-list{
+        list-style:none;
+        margin:0;
+        padding:0;
+        display:flex;
+        gap:12px
+    }
+
+    .nav-list a{
+        color:white;
+        text-decoration:none;
+        padding:8px 10px;
+        border-radius:6px
+    }
+
+    .nav-list a:hover{
+        background:rgba(255,255,255,0.08)
+    }
+
+    .hero{
+        display:flex;
+        gap:20px;
+        align-items:center;
+        padding:28px 0
+    }
+
+    .hero .left{
+        flex:1
+    }
+
+    .hero h1{
+        margin:0 0 8px;
+        font-size:28px
+    }
+
+    .hero p{
+        margin:0 0 12px;
+        color:rgba(255,255,255,0.95)
+    }
+
+    .cta{
+        display:inline-block;
+        background:var(--accent);
+        color:#222;
+        padding:10px 16px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:700
+    }
+
+    .section{
+        padding:28px 0
+    }
+
+    h2{
+        margin:0 0 12px
+    }
+
+    .menu-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+        gap:16px
+    }
+
+    .pizza-card{
+        background:var(--card);
+        padding:12px;
+        border-radius:10px;
+        box-shadow:0 6px 12px rgba(0,0,0,0.06)
+    }
+
+    .pizza-img{
+        width:100%;
+        height:140px;
+        border-radius:8px;
+        object-fit:cover;
+        background:#eee;
+        display:block;
+    }
+
+    .pizza-title{
+        font-weight:700;
+        margin:8px 0 6px
+    }
+
+    .pizza-desc{
+        font-size:14px;
+        color:var(--muted);
+        margin-bottom:8px
+    }
+
+    .pizza-meta{
+        display:flex;
+        justify-content:space-between;
+        align-items:center
+    }
+
+    .price{
+        font-weight:700;
+        color:var(--primary)
+    }
+
+    .btn-small{
+        background:var(--primary);
+        color:white;
+        padding:8px 10px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:700
+    }
+
+    .two-col{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:18px
+    }
+
+    .contact-form input,.contact-form textarea{
+        width:100%;
+        padding:10px;
+        border-radius:8px;
+        border:1px solid #ddd;
+        margin-bottom:10px
+    }
+
+    .contact-form button{
+        background:var(--primary);
+        color:white;
+        padding:10px 14px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer
+    }
+
+    footer{
+        padding:18px 0;
+        color:var(--muted);
+        font-size:14px
+    }
+
+    @media(max-width:800px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center
+    }
+
+      nav{
+        display:none
+    }
+
+      .two-col{
+        grid-template-columns:1fr
+    }
+    }
+
+    .muted{
+        color:var(--muted)
+    }
+
+    .badge{
+        background:#f7e6e6;
+        padding:6px 8px;
+        border-radius:8px;
+        font-weight:700;
+        color:var(--primary)
+    }
+
+    .direitos{
+        width: 100%;
+        background-color: var(--primary);
+        color: var(--bg);
+        text-align: center;
+        padding: 10px 0;
+        font-size: 16px;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        text-shadow: 0px 4px 5px var(--shadow-soft);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+    <div class="brand">
+    <div class="logo">PZ</div>
+    <div>
+    <div style="font-weight:800">Pizzaria Sabor da Rua</div>
+    <div style="font-size:12px;opacity:0.9">Pizzas artesanais — forno à lenha</div>
+    </div>
+    </div>
+      <nav>
+        <ul class="nav-list">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+    <div class="left">
+        <h1>Bem-vindo à Pizzaria Sabor da Rua</h1>
+        <a class="cta" href="#menu">Ver o cardápio</a>
+    </div>
+    
+    </section>
+
+    <section id="menu" class="section">
+        <h2>Nosso Cardápio</h2>
+
+    <div class="menu-grid">
+    <article class="pizza-card">
+
+    <img src="/margherita.png" alt="Pizza Margherita" class="pizza-img">
+    <div class="pizza-title">Margherita</div>
+    <div class="pizza-desc">Molho de tomate, mussarela, manjericão e azeite.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 29,90</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('Margherita')">Pedir</a>
+    </div>
+    </article>
+
+    <article class="pizza-card">
+
+    <img src="/calabresa.jpg" alt="Pizza Calabresa" class="pizza-img">
+    <div class="pizza-title">Calabresa</div>
+    <div class="pizza-desc">Calabresa fatiada, cebola e azeitonas.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 34,90</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('Calabresa')">Pedir</a>
+    </div>
+    </article>
+
+    <article class="pizza-card">
+
+    <img src="/portuguesa.jpg" alt="Pizza Portuguesa" class="pizza-img">
+    <div class="pizza-title">Portuguesa</div>
+    <div class="pizza-desc">Presunto, ovos, ervilha, cebola e mussarela.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 36,50</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('Portuguesa')">Pedir</a>
+    </div>
+    </article>
+
+    <article class="pizza-card">
+
+    <img src="/frango e catupiry.jpg" alt="Pizza de Frango" class="pizza-img">
+    <div class="pizza-title">Frango com Catupiry</div>
+    <div class="pizza-desc">Frango desfiado, catupiry e milho.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 37,90</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('Frango com Catupiry')">Pedir</a>
+    </div>
+    </article>
+
+    <article class="pizza-card">
+        <img src="/4 queijos.jpg" alt="Pizza 4 Queijos" class="pizza-img">
+    <div class="pizza-title">4 Queijos</div>
+    <div class="pizza-desc">Mussarela, provolone, gorgonzola e parmesão.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 39,90</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('4 Queijos')">Pedir</a>
+    </div>
+    </article>
+
+    <article class="pizza-card">
+
+    <img src="/veggie.png" alt="Pizza Veggie" class="pizza-img">
+    <div class="pizza-title">Veggie</div>
+    <div class="pizza-desc">Legumes grelhados, rúcula e azeite aromático.</div>
+    <div class="pizza-meta">
+    <div class="price">R$ 35,90</div>
+        <a class="btn-small" href="#contato" onclick="fecharPedido('Veggie')">Pedir</a>
+    </div>
+    </article>
+    </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <h2>Sobre nós</h2>
+    <div class="two-col">
+    <div>
+        <p>Somos uma pizzaria pequena de vizinhança que começou em uma cozinha improvisada.
+        Nossa paixão é fazer pizzas simples, gostosas e cheias de afeto. Usamos massa feita
+        à mão e ingredientes escolhidos todos os dias.</p>
+        <p class="muted">Horário de funcionamento: Terça a Domingo — 18:00 às 23:30</p>
+        <p class="muted">Endereço: *indisponível*</p>
+    </div>
+    <div>
+        <h3>Nosso diferencial</h3>
+    <ul>
+        <li>Forno à lenha (sabor tradicional)</li>
+        <li>Opções vegetarianas e sem glúten</li>
+        <li>Entrega rápida na região</li>
+    </ul>
+    </div>
+    </div>
+    </section>
+
+    <section id="contato" class="section">
+      <h2>Contato / Faça seu pedido</h2>
+      <div class="two-col">
+        <div class="contact-info">
+          <p><strong>Telefone:</strong> (83) 98610-2526</p>
+          <p><strong>WhatsApp:</strong> (83) 98610-2526</p>
+          <p><strong>Pagamento:</strong> Dinheiro, cartão e Pix</p>
+          <p class="badge">Promoção: Segunda-feira - 20% na pizza grande*</p>
+        </div>
+        <form class="contact-form" onsubmit="return enviarPedido(event)">
+          <input type="text" id="nome" placeholder="Seu nome" required>
+          <input type="tel" id="telefone" placeholder="Telefone ou WhatsApp" required>
+          <input type="text" id="pedido" placeholder="Pizza desejada (ex: Margherita)" required>
+          <textarea id="observacoes" rows="4" placeholder="Observações (endereço, troco, etc)"></textarea>
+          <button type="submit">Enviar pedido</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+     
+    </div>
+  </footer>
+
+  <script>
+    function enviarPedido(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const tel = document.getElementById('telefone').value.trim();
+      const pedido = document.getElementById('pedido').value.trim();
+      if(!nome || !tel || !pedido){
+        alert('Por favor, preencha nome, telefone e pizza desejada.');
+        return false;
+      }
+
+      alert('Pedido enviado!\nNome: '+nome+'\nTelefone: '+tel+'\nPedido: '+pedido+'\nEntraremos em contato.');
+      document.querySelector('.contact-form').reset();
+      return false;
+    }
+
+    function fecharPedido(pizza){
+      document.getElementById('pedido').value = pizza;
+      window.location.hash = '#contato';
+      setTimeout(()=>{ const tel = document.getElementById('telefone'); if(tel) tel.focus(); }, 300);
+    }
+  </script>
+
+  <div class="direitos">
+    <p>© Pizzaria Sabor da Rua — 2025. Direitos reservados. | Por Icaro Pereira Neiva. </p>
+</div>
+
+</body>
+</html>
